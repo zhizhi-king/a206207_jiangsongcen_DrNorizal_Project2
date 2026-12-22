@@ -1,1 +1,51 @@
 # a206207_jiangsongcen_DrNorizal_Project2
+# FitTrack Club (a206207_DrNorizal_Project2)
+
+**Course:** TM2213 Mobile Programming  
+**Student Matric No.:** a206207  
+**Instructor:** Dr. Norizal  
+**SDG Theme:** SDG 3 — Good Health and Well-being (Malaysia)
+
+---
+
+## 📖 Project Overview
+
+**FitTrack Club** is a 7-screen Jetpack Compose mobile application designed to promote daily physical well-being among university students and young adults. Building upon Project 1's multi-screen architecture and Material 3 design, Project 2 upgrades the app into a fully connected, persistent, and hardware-aware fitness companion.
+
+### Problem Statement
+Sedentary lifestyles and inconsistent activity tracking contribute to rising health risks such as obesity, stress, and cardiovascular issues. Existing health apps are often overly complex or lack seamless integration between personal offline logging, live motivation, and community accountability. FitTrack Club solves this by combining offline local storage, real-time cloud sharing, live REST API wellness quotes, and hardware motion tracking in one clean interface.
+
+---
+
+## ✨ Key Features & 7-Screen Architecture
+
+| # | Screen | Route | Description |
+|---|--------|-------|-------------|
+| 1 | **HomeScreen** | `home` | Central dashboard displaying total Room workout logs, active minutes, current BMI, and navigation cards to all features. |
+| 2 | **LogInputScreen** | `input` | Workout entry form supporting 4 categories (`Strength`, `Yoga`, `Cardio`, `Stretching`) saved permanently to **Room Database**. |
+| 3 | **CalculatorScreen** | `calculator` | Real-time BMI calculator that computes health status (`Underweight`, `Healthy Weight`, `Overweight`, `Obese`) and syncs across screens. |
+| 4 | **SummaryListScreen** | `summary` | Displays all offline workouts from **Room DB** with auto-generated IDs, delete functionality, and one-tap **Share to Community Cloud**. |
+| 5 | **ProfileDetailScreen** | `profile` | Displays the user's synced BMI profile and 4 expandable animated category cards summarizing workout counts. |
+| 6 | **CommunityFeedScreen** | `community` | Fetches live daily wellness quotes from the **ZenQuotes REST API** (Retrofit) and streams shared workouts from **Firebase Firestore**. |
+| 7 | **SensorTrackerScreen** | `sensor` | Uses the device's hardware **Accelerometer** (`Sensor.TYPE_ACCELEROMETER`) to track X/Y/Z motion magnitude, count steps, and save them to Room DB. |
+
+---
+
+## 🛠️ Four Technical Pillars (Project 2)
+
+1. **Local Persistence (Room Database):**  
+   Saves personal workout logs permanently on the device (`workout_table`) using `WorkoutEntity`, `WorkoutDao`, `FitTrackDatabase` (Singleton), and `WorkoutRepository`.
+2. **Cloud Integration (Firebase Firestore):**  
+   Pushes selected workouts to the `community_workouts` Firestore collection and listens for real-time updates on the community feed.
+3. **Data from the Internet (Retrofit REST API):**  
+   Connects to `https://zenquotes.io/api/random` via Retrofit and GsonConverterFactory inside coroutines, with an offline fallback quote if the network is unavailable.
+4. **Hardware Sensor Integration (Accelerometer):**  
+   Monitors real-time movement using `SensorManager` and `DisposableEffect` to count motion/steps safely without draining battery when leaving the screen.
+
+---
+
+## 🚀 Setup Instructions
+
+1. **Clone or Download the Repository:**
+   ```bash
+   git clone [https://github.com/](https://github.com/)jiangsongcen/a206207_<jiangsongcen>_DrNorizal_Project2.git
